@@ -62,17 +62,6 @@
   .parents b{font-weight:700;text-align:left}
   .vow{margin-top:56px;font-size:15px}
 
-  /* 데이트 사진 */
-  .days{padding:20px 0 88px}
-  .days .dh{font-size:17px;letter-spacing:.04em;margin-bottom:6px}
-  .days .hint{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:.2em;color:var(--faint);margin-bottom:26px}
-  .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 19%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .strip::-webkit-scrollbar{display:none}
-  .strip figure{flex:0 0 62%;scroll-snap-align:center;cursor:pointer}
-  .strip .ph{aspect-ratio:3/4;overflow:hidden;background:#f2f2f2}
-  .strip img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
-  .strip figcaption{margin-top:12px;font-size:12.5px;color:#444;line-height:1.6}
-
   /* 달력 */
   .month{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.32em;padding-left:.32em;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
   .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;font-family:'Cormorant Garamond',serif;font-size:20px;padding:14px 0 6px}
@@ -143,13 +132,6 @@
     <div class="txt fade" id="greetingText"></div>
     <div class="parents fade" id="parents"></div>
     <div class="vow fade" id="vow"></div>
-  </section>
-
-  <!-- 데이트 사진 -->
-  <section class="days">
-    <div class="dh fade">흐린 날도, 화창한 날도</div>
-    <div class="hint fade">— SWIPE —</div>
-    <div class="strip no-zoom fade" id="strip"></div>
   </section>
 
   <!-- 달력 -->
@@ -296,16 +278,6 @@ const DATA = {
     'images/03.jpg'
   ],
 
-  // 데이트 사진 (옆으로 넘기는 칸). 흑백으로 보이고, 누르면 컬러로 크게 나와요
-  // TODO: 캡션은 임시로 쓴 거라 꼭 고치기
-  days: [
-    { src:'images/day1.jpg', cap:'흐린 날, 지하철에서' },
-    { src:'images/day2.jpg', cap:'화창한 날, 축구장에서' },
-    { src:'images/day3.jpg', cap:'귤 하나씩, 나란히' },
-    { src:'images/day4.jpg', cap:'둘이 찍은 한 컷' },
-    { src:'images/day5.jpg', cap:'같이 옷 고르던 날' }
-  ],
-
   transport: [
     // TODO: 주차 시간, 버스는 예식장에 확인 후 고치기
     { title:'지하철', desc:'2호선 · 수인분당선 선릉역 4번 출구 도보 1~3분' },
@@ -367,9 +339,6 @@ $('parents').innerHTML = [DATA.groom, DATA.bride].map(p =>
   `<div class="row"><span class="pp">${p.father} · ${p.mother}</span><span class="rel">의 ${p.relation}</span><b>${p.first}</b></div>`).join('');
 $('vow').textContent = DATA.vow;
 
-/* 데이트 사진 */
-$('strip').innerHTML = DATA.days.map((d,i)=>`<figure onclick="openLB(${i}, DATA.days.map(x=>x.src))"><div class="ph"><img loading="lazy" alt="" src="${d.src}"></div><figcaption>${d.cap}</figcaption></figure>`).join('');
-
 /* 달력 */
 (function(){
   const y = wd.getFullYear(), m = wd.getMonth();
@@ -394,11 +363,11 @@ $('strip').innerHTML = DATA.days.map((d,i)=>`<figure onclick="openLB(${i}, DATA.
     b.appendChild(img); g.appendChild(b);
   });
 })();
-let lbIdx = 0, lbList = DATA.photos;
-function openLB(i, list){ lbList = list || DATA.photos; lbIdx = i; renderLB(); $('lightbox').classList.add('open'); document.body.style.overflow='hidden'; }
+let lbIdx = 0;
+function openLB(i){ lbIdx = i; renderLB(); $('lightbox').classList.add('open'); document.body.style.overflow='hidden'; }
 function closeLB(){ $('lightbox').classList.remove('open'); document.body.style.overflow=''; }
-function moveLB(d){ lbIdx = (lbIdx + d + lbList.length) % lbList.length; renderLB(); }
-function renderLB(){ $('lbImg').src = lbList[lbIdx]; $('lbCount').textContent = `${lbIdx+1} / ${lbList.length}`; }
+function moveLB(d){ lbIdx = (lbIdx + d + DATA.photos.length) % DATA.photos.length; renderLB(); }
+function renderLB(){ $('lbImg').src = DATA.photos[lbIdx]; $('lbCount').textContent = `${lbIdx+1} / ${DATA.photos.length}`; }
 (function(){
   let x0 = null; const lb = $('lightbox');
   lb.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
