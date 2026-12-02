@@ -13,69 +13,51 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Nanum+Myeongjo:wght@400;700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
 
 <style>
-  :root{ --ink:#111; --sub:#666; --faint:#9a9a9a; --line:#e4e4e4; --bg:#fff; }
+  :root{ --red:#d4161c; --red-soft:#eba3a3; --ink:#1c1c1c; --sub:#6b6b6b; --faint:#a5a5a5; --line:#e6e6e6; }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:#efefef;color:var(--ink);font-family:'Nanum Myeongjo',serif;font-weight:400;line-height:1.85;-webkit-font-smoothing:antialiased;word-break:keep-all}
-  .wrap{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);overflow:hidden}
-  section{padding:88px 28px;text-align:center}
-  .en{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:.32em}
-  .head{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:16px;letter-spacing:.38em;margin-bottom:36px;padding-left:.38em}
-  .txt{font-size:14.5px;line-height:1.95;white-space:pre-line}
-  .small{font-size:13px;color:var(--sub)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ink);background:#fff;color:var(--ink);
-    padding:10px 0;font-family:inherit;font-size:13px;cursor:pointer;text-decoration:none}
-  .btn:active{background:#f3f3f3}
+  body{background:#fdf1ee;color:var(--ink);font-family:'Nanum Myeongjo',serif;line-height:1.9;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  .wrap{max-width:430px;margin:0 auto;min-height:100vh;background:#fff;overflow:hidden}
+  section{padding:92px 30px;text-align:center}
   .fade{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease}
   .fade.show{opacity:1;transform:none}
   .hidden{display:none}
 
+  /* 빨간 괄호 제목 */
+  .pt{font-family:'Bodoni Moda',serif;font-weight:400;color:var(--red);letter-spacing:.01em;line-height:1.05}
+  .pt::before{content:'(';color:var(--red-soft);font-weight:400;margin-right:.04em}
+  .pt::after{content:')';color:var(--red-soft);font-weight:400;margin-left:.04em}
+  .head{font-size:26px;margin-bottom:30px}
+  .sub-hint{font-size:13px;color:#444;margin:-10px 0 30px}
+  .txt{font-size:14.5px;white-space:pre-line}
+
   /* 표지 */
-  .cover{padding:64px 30px 76px}
-  .bw{filter:grayscale(1) contrast(1.04)}
-  .c-arch .tag{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.32em;color:#8a8a8a}
-  .c-arch .big{font-family:'Cormorant Garamond',serif;font-size:34px;letter-spacing:.04em;margin-top:6px;line-height:1.3}
-  .c-arch .big i{font-style:normal;font-size:20px;color:#9a9a9a;margin:0 14px;vertical-align:3px}
-  .c-arch .nm{font-size:15px;margin-top:14px}
-  .c-arch .nm small{font-size:11.5px;margin:0 6px;color:#555}
-  .c-arch .arch{width:84%;margin:36px auto 0;aspect-ratio:3/3.95;border-radius:999px 999px 0 0;overflow:hidden;background:#eee}
-  .c-arch .arch img,.c-frame .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
-  .c-arch .info{margin-top:32px;font-size:13.5px;line-height:2.1}
-  .c-frame{position:relative;padding:4px 14px 0}
-  .c-frame .top{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.08em;margin-bottom:22px}
-  .c-frame .ph{aspect-ratio:3/4.5;overflow:hidden;background:#eee}
-  .c-frame .side{position:absolute;top:50%;font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.22em;color:#333;writing-mode:vertical-rl;white-space:nowrap}
-  .c-frame .side.l{left:-14px;transform:translateY(-50%) rotate(180deg)}
-  .c-frame .side.r{right:-14px;transform:translateY(-50%)}
-  .c-frame .btm{margin-top:24px;font-size:14px}
-  .c-frame .btm span{font-size:10px;margin:0 8px;vertical-align:1px}
+  .cover{padding:64px 30px 72px}
+  .cover .stack .pt{font-size:58px;display:block}
+  .cover .stack .pt+.pt{margin-top:6px}
+  .cover .ph{width:74%;margin:50px auto 0;aspect-ratio:3/4.4;overflow:hidden;background:#f2f2f2}
+  .cover .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+  .cover .meta{margin-top:30px;font-family:'Quicksand',sans-serif;font-weight:500;font-size:15px;line-height:1.75;color:#333}
+  .cover .meta .k{font-family:'Nanum Myeongjo',serif;font-size:14px}
 
   /* 인사말 */
-  .greet p+p{margin-top:16px}
-  .parents{margin-top:64px;font-size:15px;line-height:2.4}
-  .parents .row{display:grid;grid-template-columns:1fr auto 3.2em;gap:12px;align-items:center;max-width:300px;margin:0 auto}
-  .parents .pp{text-align:right}
-  .parents .rel{text-align:left;width:3.2em}
-  .parents b{font-weight:700;text-align:left}
-  .vow{margin-top:56px;font-size:15px}
+  .greet p+p{margin-top:18px}
+  .parents{margin-top:60px;font-size:14.5px;line-height:2.3}
+  .parents .row{display:grid;grid-template-columns:1fr auto 3em;gap:10px;max-width:290px;margin:0 auto}
+  .parents .pp{text-align:right} .parents .rel{text-align:left;color:var(--sub)} .parents b{text-align:left}
+  .vow{margin-top:50px;font-size:15px}
 
-  /* 달력 */
-  .month{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.32em;padding-left:.32em;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
-  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;font-family:'Cormorant Garamond',serif;font-size:20px;padding:14px 0 6px}
-  .cal .d{height:44px;display:flex;align-items:center;justify-content:center}
-  .cal .dow{font-size:17px;height:34px}
-  .cal .day span{width:40px;height:40px;border:1.5px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center}
-  .when2{margin-top:26px;font-size:15px;line-height:1.9}
-  .dday{margin-top:18px;font-size:13px;color:var(--sub)}
-  .dday b{color:var(--ink);font-weight:500}
-
-  /* 갤러리 */
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-  .gallery button{border:0;padding:0;aspect-ratio:1;cursor:pointer;background:#f2f2f2;overflow:hidden}
-  .gallery img{width:100%;height:100%;object-fit:cover;display:block}
+  /* 사진 (옆으로 밀기) */
+  .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 9%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .strip::-webkit-scrollbar{display:none}
+  .strip button{flex:0 0 82%;scroll-snap-align:center;border:0;padding:0;background:#f2f2f2;cursor:pointer;aspect-ratio:3/4.4;overflow:hidden}
+  .strip img{width:100%;height:100%;object-fit:cover;display:block}
+  .dots{display:flex;justify-content:center;gap:7px;margin-top:20px}
+  .dots i{width:5px;height:5px;border-radius:50%;background:#d9d9d9}
+  .dots i.on{background:var(--red)}
   .lightbox{position:fixed;inset:0;background:rgba(10,10,10,.95);display:none;align-items:center;justify-content:center;z-index:50;touch-action:pan-y}
   .lightbox.open{display:flex}
   .lightbox img{max-width:100%;max-height:82vh;object-fit:contain}
@@ -83,40 +65,47 @@
   .lb-close{top:8px;right:8px} .lb-prev{left:0;top:50%;transform:translateY(-50%)} .lb-next{right:0;top:50%;transform:translateY(-50%)}
   .lb-count{position:absolute;bottom:24px;color:#ddd;font-size:13px;letter-spacing:.1em}
 
+  /* 달력 */
+  .mon{font-size:22px;font-weight:700;margin-bottom:24px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;font-size:17px;padding:0 4px}
+  .cal .d{height:42px;display:flex;align-items:center;justify-content:center}
+  .cal .dow{font-size:16px;margin-bottom:10px}
+  .cal .sun{color:var(--red)}
+  .cal .day span{width:40px;height:40px;border:1.5px solid var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--red)}
+  .when{margin-top:34px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px;line-height:1.9}
+
   /* 오시는 길 */
-  .map{width:100%;display:block;margin:0 auto}
+  .map{width:100%;display:block}
   .map text{font-family:'Nanum Myeongjo',serif}
-  .addr{margin-top:30px;font-size:15px;line-height:1.9}
-  .btn-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:26px}
-  .access{margin-top:44px;text-align:left;border-top:1px solid var(--ink)}
-  .access div{padding:18px 2px;border-bottom:1px solid var(--line)}
-  .access h4{font-size:14px;font-weight:700;margin-bottom:4px}
-  .access p{font-size:13.5px;color:#333;white-space:pre-line}
+  .addr{margin-top:28px;font-size:15px;line-height:1.9}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #cfcfcf;background:#fff;color:var(--ink);padding:10px 0;font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:none}
+  .access{margin-top:36px;text-align:left}
+  .access .r{display:grid;grid-template-columns:4.2em 12px 1fr;font-size:14px;line-height:1.8;padding:9px 0}
+  .access .r span:nth-child(2){color:#999}
+  .access .r p{white-space:pre-line}
 
   /* 연락처 */
-  .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;text-align:left}
-  .contact h4{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:13px;letter-spacing:.3em;padding-bottom:8px;border-bottom:1.5px solid var(--ink);margin-bottom:6px}
-  .c-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
+  .contact h4{font-family:'Bodoni Moda',serif;font-weight:400;font-size:15px;color:var(--red);letter-spacing:.12em;padding-bottom:8px;border-bottom:1px solid var(--ink);margin-bottom:4px}
+  .c-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line)}
   .c-row a{color:var(--ink);margin-left:12px;display:inline-flex}
 
   /* 계좌 */
-  .acc-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--ink);
-    padding:16px 2px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer}
+  .acc-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--ink);padding:16px 2px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer}
   .acc-toggle::after{content:'';width:8px;height:8px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg) translateY(-3px);transition:.25s}
   .acc-toggle.open::after{transform:rotate(-135deg) translateY(-3px)}
   .acc-wrap{border-bottom:1px solid var(--ink)}
   .acc-item{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;border-top:1px solid var(--line);text-align:left}
-  .acc-item .who{font-size:12.5px;color:var(--sub)}
-  .acc-item .num{font-size:14px}
-  .copy{border:1px solid var(--ink);background:#fff;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--ink);white-space:nowrap}
+  .acc-item .who{font-size:12.5px;color:var(--sub)} .acc-item .num{font-size:14px}
+  .copy{border:1px solid #cfcfcf;background:#fff;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--ink);white-space:nowrap}
 
   /* 마무리 */
-  .art{width:58%;max-width:230px;display:block;margin:0 auto 34px}
-  .share{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:300px;margin:34px auto 0}
-  footer{padding:30px 0 50px;text-align:center;font-size:13px;color:var(--faint)}
-  footer span{font-size:11px;margin:0 8px}
+  .art{width:56%;max-width:220px;display:block;margin:0 auto 30px}
+  .share{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:290px;margin:34px auto 0}
+  footer{padding:24px 0 50px;text-align:center;font-family:'Quicksand',sans-serif;font-size:13px;color:var(--faint)}
 
-  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);background:rgba(17,17,17,.92);color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:60}
+  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);background:rgba(28,28,28,.92);color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:60}
   .toast.show{opacity:1;transform:translateX(-50%)}
   .no-zoom, .no-zoom img, .lightbox, .lightbox img{touch-action:pan-y}
 </style>
@@ -124,45 +113,51 @@
 <body>
 <div class="wrap">
 
-  <!-- 표지 (DATA.coverStyle 로 모양 선택) -->
-  <section class="cover fade" id="cover"></section>
+  <!-- 표지 -->
+  <section class="cover">
+    <div class="stack fade" id="stack"></div>
+    <div class="ph no-zoom fade"><img id="coverImg" alt="웨딩 사진"></div>
+    <div class="meta fade" id="coverMeta"></div>
+  </section>
 
   <!-- 인사말 -->
-  <section class="greet">
+  <section class="greet" style="padding-top:40px">
     <div class="txt fade" id="greetingText"></div>
     <div class="parents fade" id="parents"></div>
     <div class="vow fade" id="vow"></div>
   </section>
 
-  <!-- 달력 -->
-  <section style="padding-top:20px">
-    <div class="month fade" id="month"></div>
-    <div class="cal fade" id="calendar"></div>
-    <div class="when2 fade" id="when2"></div>
-    <div class="dday fade" id="ddayMsg"></div>
+  <!-- 사진 -->
+  <section style="padding-left:0;padding-right:0">
+    <div class="pt head fade">PHOTO</div>
+    <div class="sub-hint fade">사진을 옆으로 밀어보세요.</div>
+    <div class="strip no-zoom fade" id="strip"></div>
+    <div class="dots" id="dots"></div>
   </section>
 
-  <!-- 갤러리 -->
-  <section style="padding-left:0;padding-right:0">
-    <div class="head fade">GALLERY</div>
-    <div class="gallery no-zoom fade" id="gallery"></div>
+  <!-- 예식일 -->
+  <section>
+    <div class="pt head fade">OUR DAY</div>
+    <div class="mon fade" id="mon"></div>
+    <div class="cal fade" id="calendar"></div>
+    <div class="when fade" id="when"></div>
   </section>
 
   <!-- 오시는 길 -->
   <section>
-    <div class="head fade">LOCATION</div>
+    <div class="pt head fade">LOCATION</div>
     <svg class="map fade" viewBox="0 0 540 330" role="img" aria-label="선릉역 4번 출구에서 아펠가모 선릉까지 약도">
-      <g stroke="#111" stroke-width="2" fill="none">
+      <g stroke="#1c1c1c" stroke-width="2" fill="none">
         <line x1="0" y1="115" x2="540" y2="115"/><line x1="0" y1="145" x2="540" y2="145"/>
         <line x1="393" y1="0" x2="393" y2="330"/><line x1="423" y1="0" x2="423" y2="330"/>
-        <line x1="116" y1="158" x2="358" y2="158" stroke-dasharray="5 5" stroke-width="1.6"/>
+        <line x1="116" y1="158" x2="358" y2="158" stroke-dasharray="5 5" stroke-width="1.6" stroke="#d4161c"/>
       </g>
-      <circle cx="408" cy="130" r="10" fill="#111"/>
-      <circle cx="373" cy="165" r="12" fill="#111"/>
+      <circle cx="408" cy="130" r="10" fill="#1c1c1c"/>
+      <circle cx="373" cy="165" r="12" fill="#1c1c1c"/>
       <text x="373" y="170" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">4</text>
-      <path transform="translate(103 148)" d="M0 0a11 11 0 0 1 11 11c0 8-11 21-11 21S-11 19-11 11A11 11 0 0 1 0 0z" fill="#111"/>
+      <path transform="translate(103 148)" d="M0 0a11 11 0 0 1 11 11c0 8-11 21-11 21S-11 19-11 11A11 11 0 0 1 0 0z" fill="#d4161c"/>
       <circle cx="103" cy="159" r="4" fill="#fff"/>
-      <g font-size="19" fill="#111">
+      <g font-size="19" fill="#1c1c1c">
         <text x="17" y="98">테헤란로</text>
         <text x="437" y="98" font-weight="700">선릉역</text>
         <text x="437" y="303">선릉로</text>
@@ -182,20 +177,20 @@
 
   <!-- 연락처 -->
   <section>
-    <div class="head fade">CONTACT</div>
+    <div class="pt head fade">CONTACT</div>
     <div class="contact fade" id="contact"></div>
   </section>
 
   <!-- 화환 안내 -->
-  <section id="noticeSection" style="padding-top:20px">
-    <div class="head fade">NOTICE</div>
+  <section id="noticeSection">
+    <div class="pt head fade">NOTICE</div>
     <div class="txt fade" id="noticeText"></div>
   </section>
 
   <!-- 계좌 -->
   <section>
-    <div class="head fade">ACCOUNT</div>
-    <div class="txt small fade" style="margin-bottom:34px">참석이 어려우신 분들을 위해
+    <div class="pt head fade">ACCOUNT</div>
+    <div class="txt fade" style="font-size:13.5px;color:#444;margin-bottom:32px">참석이 어려우신 분들을 위해
 계좌번호를 기재하였습니다.
 너그러운 마음으로 양해 부탁드립니다.</div>
     <div class="acc-wrap fade" id="accounts"></div>
@@ -203,7 +198,7 @@
 
   <!-- 마무리 -->
   <section style="padding-bottom:40px">
-    <div class="head fade">THANK YOU</div>
+    <div class="pt head fade">WITH US</div>
     <img class="art fade" src="images/drawing.jpg" alt="영재와 동빈 그림" loading="lazy">
     <div class="txt fade" id="closingText"></div>
     <div class="share fade">
@@ -231,6 +226,9 @@
    ✏️ 여기만 고치면 돼요! (아래 DATA 내용만 수정)
    ========================================================= */
 const DATA = {
+  // 표지 맨 위 빨간 글씨 (세 줄)
+  coverWords: ['WITH', 'WITH', 'YOU'],
+
   // TODO: 전화번호 넣기. '' 로 두면 그 줄은 안 보여요
   groom: { name:'이영재', first:'영재', father:'이강렬', mother:'김은홍', relation:'아들',
            phone:'010-0000-0000', fatherPhone:'010-0000-0000', motherPhone:'010-0000-0000' },
@@ -268,20 +266,18 @@ const DATA = {
 `바쁘신 와중에도 축하해 주시는
 모든 분들께 진심으로 감사드립니다.`,
 
-  // 표지 모양: 'arch'(아치) 또는 'frame'(액자)
-  coverStyle: 'arch',
-  coverPhoto: 'images/03.jpg',   // 표지 사진 (흑백으로 보여요)
-
+  // 사진
+  coverPhoto: 'images/03.jpg',
   photos: [
-    'images/01.jpg',
     'images/02.jpg',
-    'images/03.jpg'
+    'images/03.jpg',
+    'images/01.jpg'
   ],
 
   transport: [
     // TODO: 주차 시간, 버스는 예식장에 확인 후 고치기
     { title:'지하철', desc:'2호선 · 수인분당선 선릉역 4번 출구 도보 1~3분' },
-    { title:'주차',   desc:'확인해보고 넣자' }
+    { title:'주차장', desc:'확인해보고 넣자' }
   ],
 
   // TODO: 실제 계좌로 바꾸기. 필요 없는 줄은 통째로 지우면 돼요
@@ -303,35 +299,14 @@ const DATA = {
 const $ = id => document.getElementById(id);
 const wd = new Date(DATA.date);
 const DOW = ['일','월','화','수','목','금','토'];
-const MONTHS = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
 const pad = n => String(n).padStart(2,'0');
 function safeImg(img){ img.onerror = () => { img.style.visibility='hidden'; }; }
 function hourText(d){ const h=d.getHours(), m=d.getMinutes(); return `${h<12?'오전':'오후'} ${h%12||12}시${m?' '+m+'분':''}`; }
-const spaced = s => s.split('').join(' ');
 
 /* 표지 */
-(function(){
-  const style = new URLSearchParams(location.search).get('cover') || DATA.coverStyle;
-  const y = wd.getFullYear(), mo = pad(wd.getMonth()+1), d = pad(wd.getDate());
-  const h = wd.getHours(), mi = pad(wd.getMinutes()), ap = h < 12 ? 'AM' : 'PM', h12 = pad(h % 12 || 12);
-  const EN = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
-  const img = `<img class="bw" id="coverImg" alt="웨딩 사진">`;
-  if(style === 'frame'){
-    $('cover').innerHTML = `<div class="c-frame">
-      <div class="top">${y}.${mo}.${d}. ${EN[wd.getDay()]} ${pad(h)}:${mi}</div>
-      <div class="ph">${img}</div>
-      <div class="side l">TO LOVE &amp; TO CHERISH</div><div class="side r">WEDDING INVITATION</div>
-      <div class="btm">${DATA.groom.name}<span>♥</span>${DATA.bride.name}</div></div>`;
-  } else {
-    $('cover').innerHTML = `<div class="c-arch">
-      <div class="tag">THE MARRIAGE</div>
-      <div class="big">${y}<i>/</i>${mo}<i>/</i>${d}</div>
-      <div class="nm">${DATA.groom.name}<small>그리고</small>${DATA.bride.name}</div>
-      <div class="arch">${img}</div>
-      <div class="info">${y}년 ${mo}월 ${d}일 ${DOW[wd.getDay()]}요일 ${ap} ${h12}시 ${mi}분<br>${DATA.venue.name} ${DATA.venue.hall}</div></div>`;
-  }
-  const ci = $('coverImg'); safeImg(ci); ci.src = DATA.coverPhoto;
-})();
+$('stack').innerHTML = DATA.coverWords.map(w => `<span class="pt">${w}</span>`).join('');
+const ci = $('coverImg'); safeImg(ci); ci.src = DATA.coverPhoto;
+$('coverMeta').innerHTML = `<span class="k">${DATA.groom.first} &amp; ${DATA.bride.first}</span><br>save the date<br>${wd.getFullYear()}.${pad(wd.getMonth()+1)}.${pad(wd.getDate())}`;
 
 /* 인사말 */
 $('greetingText').innerHTML = DATA.greeting.split(/\n\s*\n/).map(p => `<p>${p}</p>`).join('');
@@ -339,30 +314,14 @@ $('parents').innerHTML = [DATA.groom, DATA.bride].map(p =>
   `<div class="row"><span class="pp">${p.father} · ${p.mother}</span><span class="rel">의 ${p.relation}</span><b>${p.first}</b></div>`).join('');
 $('vow').textContent = DATA.vow;
 
-/* 달력 */
-(function(){
-  const y = wd.getFullYear(), m = wd.getMonth();
-  $('month').textContent = MONTHS[m];
-  let html = ['S','M','T','W','T','F','S'].map(d=>`<div class="d dow">${d}</div>`).join('');
-  const first = new Date(y, m, 1).getDay(), last = new Date(y, m+1, 0).getDate();
-  for(let i=0;i<first;i++) html += '<div class="d"></div>';
-  for(let d=1; d<=last; d++) html += d === wd.getDate() ? `<div class="d day"><span>${d}</span></div>` : `<div class="d">${d}</div>`;
-  $('calendar').innerHTML = html;
-  $('when2').innerHTML = `${y}년 ${m+1}월 ${wd.getDate()}일 ${DOW[wd.getDay()]}요일 ${hourText(wd)}<br>${DATA.venue.name} ${DATA.venue.hall}`;
-  const days = Math.round((new Date(y, m, wd.getDate()) - new Date(new Date().toDateString())) / 86400000);
-  $('ddayMsg').innerHTML = days > 0 ? `${DATA.groom.first} 그리고 ${DATA.bride.first}의 결혼식까지 <b>${days}일</b>`
-                         : days === 0 ? '오늘 결혼합니다' : '';
-})();
-
-/* 갤러리 */
-(function(){
-  const g = $('gallery');
-  DATA.photos.forEach((src,i)=>{
-    const b = document.createElement('button'); b.setAttribute('aria-label', `사진 ${i+1}`); b.onclick = () => openLB(i);
-    const img = document.createElement('img'); img.loading='lazy'; img.alt=''; safeImg(img); img.src = src;
-    b.appendChild(img); g.appendChild(b);
-  });
-})();
+/* 사진 */
+$('strip').innerHTML = DATA.photos.map((src,i)=>`<button onclick="openLB(${i})" aria-label="사진 ${i+1}"><img loading="lazy" alt="" src="${src}"></button>`).join('');
+$('dots').innerHTML = DATA.photos.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+$('strip').addEventListener('scroll', () => {
+  const st = $('strip'), w = st.children[0].offsetWidth + 12;
+  const idx = Math.round(st.scrollLeft / w);
+  [...$('dots').children].forEach((d,i)=>d.classList.toggle('on', i===idx));
+}, {passive:true});
 let lbIdx = 0;
 function openLB(i){ lbIdx = i; renderLB(); $('lightbox').classList.add('open'); document.body.style.overflow='hidden'; }
 function closeLB(){ $('lightbox').classList.remove('open'); document.body.style.overflow=''; }
@@ -375,11 +334,23 @@ function renderLB(){ $('lbImg').src = DATA.photos[lbIdx]; $('lbCount').textConte
   lb.addEventListener('click', e => { if(e.target === lb) closeLB(); });
 })();
 
+/* 달력 */
+(function(){
+  const y = wd.getFullYear(), m = wd.getMonth();
+  $('mon').textContent = `${m+1}월`;
+  let html = DOW.map((d,i)=>`<div class="d dow ${i===0?'sun':''}">${d}</div>`).join('');
+  const first = new Date(y, m, 1).getDay(), last = new Date(y, m+1, 0).getDate();
+  for(let i=0;i<first;i++) html += '<div class="d"></div>';
+  for(let d=1; d<=last; d++) html += d === wd.getDate() ? `<div class="d day"><span>${d}</span></div>` : `<div class="d">${d}</div>`;
+  $('calendar').innerHTML = html;
+  $('when').innerHTML = `${y}년 ${m+1}월 ${wd.getDate()}일 ${DOW[wd.getDay()]}요일 ${hourText(wd)}<br>${DATA.venue.name} ${DATA.venue.hall}`;
+})();
+
 /* 오시는 길 */
-$('addr').innerHTML = `${DATA.venue.name} ${DATA.venue.hall}<br>${DATA.venue.address}<br>${DATA.venue.detail}`;
+$('addr').innerHTML = `${DATA.venue.address}<br>${DATA.venue.detail}`;
 $('naverMap').href = `https://map.naver.com/p/search/${encodeURIComponent(DATA.venue.name)}`;
 $('kakaoMap').href = `https://map.kakao.com/link/search/${encodeURIComponent(DATA.venue.name)}`;
-$('transport').innerHTML = DATA.transport.map(t=>`<div><h4>${t.title}</h4><p>${t.desc}</p></div>`).join('');
+$('transport').innerHTML = DATA.transport.map(t=>`<div class="r"><span>${t.title}</span><span>|</span><p>${t.desc}</p></div>`).join('');
 
 /* 연락처 */
 (function(){
@@ -404,7 +375,7 @@ $('accounts').innerHTML = accBlock('accG','신랑측 계좌번호', DATA.account
 
 /* 마무리 */
 $('closingText').textContent = DATA.closing;
-$('footer').innerHTML = `${DATA.groom.first}<span>그리고</span>${DATA.bride.first}`;
+$('footer').textContent = `${DATA.groom.first} & ${DATA.bride.first}`;
 
 /* 복사·공유 */
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1800); }
