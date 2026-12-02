@@ -123,6 +123,7 @@
   .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);background:rgba(59,54,49,.92);color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:60}
   .toast.show{opacity:1;transform:translateX(-50%)}
   .divider{width:1px;height:40px;background:var(--line);margin:0 auto}
+  .vow{margin-top:40px;font-size:14px}
 </style>
 </head>
 <body>
@@ -143,6 +144,7 @@
     <h2 class="fade">소중한 분들을 초대합니다</h2>
     <p class="fade" id="greetingText"></p>
     <div class="parents fade" id="parents"></div>
+    <div class="vow fade">같이, 행복하게 살겠습니다.</div>
     <button class="btn fade" id="contactBtn" style="margin-top:28px" onclick="toggleContact()">📞 연락하기</button>
     <div class="contact-grid hidden" id="contactBox"></div>
   </section>
@@ -226,10 +228,10 @@
    ✏️ 여기만 고치면 돼요! (아래 DATA 내용만 수정)
    ========================================================= */
 const DATA = {
-  // TODO: 부모님 성함, 관계(장남/차남 등), 전화번호 채우기. 전화번호를 '' 로 두면 그 줄은 안 보여요
-  groom: { name:'이영재', first:'영재', father:'○○○', mother:'○○○', relation:'아들', phone:'',
+  // 전화번호를 '' 로 두면 그 줄은 안 보여요
+  groom: { name:'이영재', first:'영재', father:'이강렬', mother:'김은홍', relation:'아들', phone:'',
            fatherPhone:'', motherPhone:'' },
-  bride: { name:'유동빈', first:'동빈', father:'○○○', mother:'○○○', relation:'딸', phone:'',
+  bride: { name:'유동빈', first:'동빈', father:'유사희', mother:'권오형', relation:'딸', phone:'',
            fatherPhone:'', motherPhone:'' },
 
   // 예식 날짜·시간 (형식 그대로 유지: 년-월-일T시:분:초+09:00)
@@ -237,13 +239,18 @@ const DATA = {
 
   venue: {
     name:'아펠가모 선릉',
-    hall:'4층',
+    hall:'4층 웨딩홀',
     address:'서울 강남구 테헤란로 322 한신인터밸리',
     tel:''   // TODO: 예식장 전화번호
   },
 
   greeting:
-`흐헤헤 초대문구 뭘로하지?`,
+`흐린 날도, 화창한 날도
+같이 하고 싶은 사람을 만났습니다.
+
+저희의 소중한 날,
+따뜻한 마음으로 함께해 주시면
+더없는 기쁨으로 간직하겠습니다.`,
 
   // 화환 안내 문구 ('' 로 비우면 이 칸은 안 보여요)
   notice:
@@ -276,13 +283,13 @@ const DATA = {
   accounts: {
     groom: [
       { who:'신랑 이영재',   bank:'○○은행', num:'000-000-000000' },
-      { who:'아버지 ○○○', bank:'○○은행', num:'000-000-000000' },
-      { who:'어머니 ○○○', bank:'○○은행', num:'000-000-000000' }
+      { who:'아버지 이강렬', bank:'○○은행', num:'000-000-000000' },
+      { who:'어머니 김은홍', bank:'○○은행', num:'000-000-000000' }
     ],
     bride: [
       { who:'신부 유동빈',   bank:'○○은행', num:'000-000-000000' },
-      { who:'아버지 ○○○', bank:'○○은행', num:'000-000-000000' },
-      { who:'어머니 ○○○', bank:'○○은행', num:'000-000-000000' }
+      { who:'아버지 유사희', bank:'○○은행', num:'000-000-000000' },
+      { who:'어머니 권오형', bank:'○○은행', num:'000-000-000000' }
     ]
   }
 };
