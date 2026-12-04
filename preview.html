@@ -13,7 +13,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Nanum+Myeongjo:wght@400;700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Nanum+Myeongjo:wght@400;700&family=Quicksand:wght@500&family=Italiana&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 
 <style>
   :root{ --red:#d4161c; --red-soft:#eba3a3; --ink:#1c1c1c; --sub:#6b6b6b; --faint:#a5a5a5; --line:#e6e6e6; }
@@ -34,14 +34,21 @@
   .sub-hint{font-size:13px;color:#444;margin:-10px 0 30px}
   .txt{font-size:14.5px;white-space:pre-line}
 
-  /* 표지 */
-  .cover{padding:64px 30px 72px}
-  .cover .stack .pt{font-size:58px;display:block}
-  .cover .stack .pt+.pt{margin-top:6px}
-  .cover .ph{width:74%;margin:50px auto 0;aspect-ratio:3/4.4;overflow:hidden;background:#f2f2f2}
-  .cover .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
-  .cover .meta{margin-top:30px;font-family:'Quicksand',sans-serif;font-weight:500;font-size:15px;line-height:1.75;color:#333}
-  .cover .meta .k{font-family:'Nanum Myeongjo',serif;font-size:14px}
+  /* 표지: 무빙 포스터 */
+  .poster{position:relative;height:100vh;min-height:620px;max-height:900px;overflow:hidden;background:#2b2f2a;color:#fff;padding:0}
+  .poster .bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(8px) brightness(.42) saturate(.6)}
+  .poster .inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center}
+  .poster .top{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;color:#e9e2a6;margin-bottom:22px}
+  .reel{width:100%;overflow:hidden}
+  .reel .track{display:flex;gap:6px;width:max-content;animation:reel 26s linear infinite}
+  .reel img{height:36vh;min-height:220px;max-height:330px;aspect-ratio:3/4;object-fit:cover;display:block}
+  @keyframes reel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.reel .track{animation:none}}
+  .poster .title{font-family:'Italiana',serif;font-size:50px;line-height:1;margin-top:26px;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .poster .corner{position:absolute;bottom:22px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#e9e2a6;opacity:.9}
+  .poster .corner.l{left:18px} .poster .corner.r{right:18px}
+  .poster .scroll{position:absolute;left:0;right:0;bottom:56px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.6);animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(5px)}}
 
   /* 인사말 */
   .greet p+p{margin-top:18px}
@@ -121,11 +128,17 @@
 <body>
 <div class="wrap">
 
-  <!-- 표지 -->
-  <section class="cover">
-    <div class="stack fade" id="stack"></div>
-    <div class="ph no-zoom fade"><img id="coverImg" alt="웨딩 사진"></div>
-    <div class="meta fade" id="coverMeta"></div>
+  <!-- 표지: 무빙 포스터 -->
+  <section class="poster no-zoom">
+    <div class="bg" id="posterBg"></div>
+    <div class="inner">
+      <div class="top" id="posterTop"></div>
+      <div class="reel"><div class="track" id="reel"></div></div>
+      <div class="title" id="posterTitle"></div>
+    </div>
+    <div class="scroll">SCROLL</div>
+    <div class="corner l" id="cornerL"></div>
+    <div class="corner r" id="cornerR"></div>
   </section>
 
   <!-- 인사말 -->
@@ -234,8 +247,10 @@
    ✏️ 여기만 고치면 돼요! (아래 DATA 내용만 수정)
    ========================================================= */
 const DATA = {
-  // 표지 맨 위 빨간 글씨 (세 줄)
-  coverWords: ['WITH', 'WITH', 'YOU'],
+  // 표지 (무빙 포스터)
+  posterTop: 'Always, together.',
+  posterTitle: 'Our Wedding Day',
+  posterBg: 'images/02.jpg',   // 뒤에 흐리게 깔리는 사진
 
   // TODO: 전화번호 넣기. '' 로 두면 그 줄은 안 보여요
   groom: { name:'이영재', first:'영재', father:'이강렬', mother:'김은홍', relation:'아들',
@@ -275,7 +290,6 @@ const DATA = {
 모든 분들께 진심으로 감사드립니다.`,
 
   // 사진
-  coverPhoto: 'images/03.jpg',
   photos: [
     'images/02.jpg',
     'images/03.jpg',
@@ -311,10 +325,17 @@ const pad = n => String(n).padStart(2,'0');
 function safeImg(img){ img.onerror = () => { img.style.visibility='hidden'; }; }
 function hourText(d){ const h=d.getHours(), m=d.getMinutes(); return `${h<12?'오전':'오후'} ${h%12||12}시${m?' '+m+'분':''}`; }
 
-/* 표지 */
-$('stack').innerHTML = DATA.coverWords.map(w => `<span class="pt">${w}</span>`).join('');
-const ci = $('coverImg'); safeImg(ci); ci.src = DATA.coverPhoto;
-$('coverMeta').innerHTML = `<span class="k">${DATA.groom.first} &amp; ${DATA.bride.first}</span><br>save the date<br>${wd.getFullYear()}.${pad(wd.getMonth()+1)}.${pad(wd.getDate())}`;
+/* 표지: 무빙 포스터 */
+$('posterTop').textContent = DATA.posterTop;
+$('posterTitle').textContent = DATA.posterTitle;
+$('posterBg').style.backgroundImage = `url(${DATA.posterBg})`;
+$('cornerL').textContent = `${DATA.groom.first} X ${DATA.bride.first}`;
+$('cornerR').textContent = `${wd.getFullYear()}. ${pad(wd.getMonth()+1)}. ${pad(wd.getDate())}.`;
+(function(){
+  // 사진이 적어도 화면을 꽉 채우도록 반복한 뒤, 끊김 없이 돌도록 한 번 더 이어붙임
+  let set = [...DATA.photos]; while(set.length < 6) set = set.concat(DATA.photos);
+  $('reel').innerHTML = set.concat(set).map(src => `<img src="${src}" alt="" loading="eager">`).join('');
+})();
 
 /* 인사말 */
 $('greetingText').innerHTML = DATA.greeting.split(/\n\s*\n/).map(p => `<p>${p}</p>`).join('');
