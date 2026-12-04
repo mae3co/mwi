@@ -90,6 +90,15 @@
   .c-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line)}
   .c-row a{color:var(--ink);margin-left:12px;display:inline-flex}
 
+  /* 갤러리 */
+  .gsub{font-size:13.5px;color:var(--sub);margin:-14px 0 34px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+  .grid button{border:0;padding:0;aspect-ratio:1;background:#eee;cursor:pointer;overflow:hidden}
+  .grid img{width:100%;height:100%;object-fit:cover;display:block}
+  .grid .more-hide{display:none}
+  .more{background:none;border:0;margin-top:30px;font-family:inherit;font-size:14px;color:#555;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+  .more::before{content:'';width:12px;height:12px;border-right:1.3px solid #777;border-bottom:1.3px solid #777;transform:rotate(45deg)}
+
   /* 7. 오시는 길 */
   .map{width:100%;display:block}
   .map text{font-family:'Noto Sans KR',sans-serif}
@@ -179,6 +188,14 @@
     <div class="contact hidden" id="contact"></div>
   </section>
 
+  <!-- 갤러리 -->
+  <section style="padding-left:0;padding-right:0">
+    <div class="head fade">GALLERY</div>
+    <div class="gsub fade">사진을 누르시면 전체 화면으로 볼 수 있어요</div>
+    <div class="grid no-zoom fade" id="grid"></div>
+    <button class="more fade" id="moreBtn" onclick="document.querySelectorAll('.more-hide').forEach(e=>e.classList.remove('more-hide'));this.style.display='none'">더 보기</button>
+  </section>
+
   <!-- 7. 오시는 길 -->
   <section>
     <div class="head fade">LOCATION</div>
@@ -195,7 +212,7 @@
       <circle cx="103" cy="159" r="4" fill="#fff"/>
       <g font-size="19" fill="#2b2b2b">
         <text x="17" y="98">테헤란로</text><text x="437" y="98" font-weight="700">선릉역</text><text x="437" y="303">선릉로</text>
-        <text x="350" y="226" text-anchor="middle" font-size="17">4번 출구</text>
+        <text x="350" y="226" text-anchor="middle" font-size="17" font-weight="700">4번 출구</text>
         <text x="103" y="228" text-anchor="middle" font-weight="700" font-size="20">아펠가모 선릉</text>
         <text x="103" y="259" text-anchor="middle" font-size="17">한신인터밸리24</text>
         <circle cx="168" cy="186" r="4" fill="#2b2b2b"/><text x="178" y="192" font-size="16">맥도날드</text>
@@ -305,13 +322,16 @@ const DATA = {
     'images/04.jpg',
     'images/05.jpg',
     'images/07.jpg',
+    'images/06.jpg',
     'images/08.jpg',
-    'images/03.jpg'
+    'images/03.jpg',
+    'images/01.jpg'
   ],
+  galleryFirst: 9,   // 처음에 보일 사진 수 (나머지는 '더 보기')
 
   transport: [
-    { title:'지하철', desc:'<b>선릉역</b> (2호선 · 수인분당선) 4번 출구\nIBK기업은행을 지나 50m 직진,\n맥도날드 옆 한신인터밸리24 빌딩 4층' },
-    { title:'버스', desc:'[한국자산신탁 · 르네상스호텔 · 서울상록회관 정류장]\n간선 N13, N61, 146, 341, 360, 740\n광역 1100, 1700, 2000, 2000-1, 7007, 8001, 9303\n→ <b>선릉역</b> 방향으로 두꺼비빌딩 지나 30m 직진\n\n[<b>선릉역</b> 1번 · 10번 출구 정류장]\n간선 N13, N61, 146, 333, 341, 360, 740\n광역 1100, 1700, 2000, 7007, 8001, 9303, 9414\n공항버스 6000\n→ 역삼역 방향으로 이동, <b>선릉역</b> 4번 출구에서 100m 직진 후 왼쪽' },
+    { title:'지하철', desc:'<b>선릉역</b> (2호선 · 수인분당선) <b>4번 출구</b>\nIBK기업은행을 지나 50m 직진,\n맥도날드 옆 한신인터밸리24 빌딩 4층' },
+    { title:'버스', desc:'[한국자산신탁 · 르네상스호텔 · 서울상록회관 정류장]\n간선 N13, N61, 146, 341, 360, 740\n광역 1100, 1700, 2000, 2000-1, 7007, 8001, 9303\n→ <b>선릉역</b> 방향으로 두꺼비빌딩 지나 30m 직진\n\n[<b>선릉역</b> 1번 · 10번 출구 정류장]\n간선 N13, N61, 146, 333, 341, 360, 740\n광역 1100, 1700, 2000, 7007, 8001, 9303, 9414\n공항버스 6000\n→ 역삼역 방향으로 이동, <b>선릉역</b> <b>4번 출구</b>에서 100m 직진 후 왼쪽' },
     { title:'주차', desc:'<b>하객 2시간 무료</b>\n내비게이션에 \"한신인터밸리24 주차장\"\n검색 시 건물 뒤편 입구로 안내됩니다' }
   ],
 
@@ -371,9 +391,10 @@ $('bigYear').textContent = wd.getFullYear();
   $('whenE').textContent = `${EN_DAY[wd.getDay()]}, ${EN_MON[m]} ${wd.getDate()}, ${y} | ${enTime}`;
   let html = DOW.map((d,i)=>`<div class="d dow ${i===0?'sun':''}">${d}</div>`).join('');
   const first = new Date(y, m, 1).getDay(), last = new Date(y, m+1, 0).getDate();
-  for(let i=0;i<first;i++) html += '<div class="d"></div>';
-  for(let d=1; d<=last; d++){ const sun = (first+d-1)%7===0;
-    html += d === wd.getDate() ? `<div class="d day"><span>${d}</span></div>` : `<div class="d ${sun?'sun':''}">${d}</div>`; }
+  // 예식 날짜가 있는 한 주만 보여주기 (일~토)
+  const start = new Date(y, m, wd.getDate() - wd.getDay());
+  for(let k=0;k<7;k++){ const dt = new Date(start); dt.setDate(start.getDate()+k); const d = dt.getDate();
+    html += (dt.getMonth()===m && d===wd.getDate()) ? `<div class="d day"><span>${d}</span></div>` : `<div class="d ${k===0?'sun':''}">${d}</div>`; }
   $('calendar').innerHTML = html;
 })();
 function tick(){
@@ -399,6 +420,10 @@ $('vow').textContent = DATA.vow;
   const col = (label, me, p) => `<div><h4>${label}</h4>${row(me, p.phone)}${row('아버지 '+p.father, p.fatherPhone)}${row('어머니 '+p.mother, p.motherPhone)}</div>`;
   $('contact').innerHTML = col('신랑측','신랑 '+DATA.groom.first, DATA.groom) + col('신부측','신부 '+DATA.bride.first, DATA.bride);
 })();
+
+/* 갤러리 */
+$('grid').innerHTML = DATA.photos.map((src,i)=>`<button class="${i>=DATA.galleryFirst?'more-hide':''}" onclick="openLB(${i})" aria-label="사진 ${i+1}"><img loading="lazy" alt="" src="${src}"></button>`).join('');
+if(DATA.photos.length <= DATA.galleryFirst) $('moreBtn').style.display='none';
 
 /* 7. 오시는 길 */
 $('addr').innerHTML = `${DATA.venue.name} ${DATA.venue.hall}<br>${DATA.venue.address}<br>${DATA.venue.detail}`;
