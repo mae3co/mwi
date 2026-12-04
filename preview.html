@@ -13,7 +13,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Nanum+Myeongjo:wght@400;700&family=Quicksand:wght@500&family=Italiana&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Nanum+Myeongjo:wght@400;700&family=Quicksand:wght@500&family=Pinyon+Script&family=Italiana&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 
 <style>
   :root{ --red:#d4161c; --red-soft:#eba3a3; --ink:#1c1c1c; --sub:#6b6b6b; --faint:#a5a5a5; --line:#e6e6e6; }
@@ -34,23 +34,28 @@
   .sub-hint{font-size:13px;color:#444;margin:-10px 0 30px}
   .txt{font-size:14.5px;white-space:pre-line}
 
-  /* 표지: 무빙 포스터 */
-  .poster{position:relative;height:100vh;min-height:620px;max-height:900px;overflow:hidden;background:#2b2f2a;color:#fff;padding:0}
-  .poster .bg{position:absolute;inset:0;background-size:cover;background-position:50% 30%;filter:grayscale(1) brightness(.85) contrast(1.05)}
-  .poster::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
-  .poster .inner,.poster .corner,.poster .scroll{z-index:2}
-  .poster .inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:78px}
-  .poster .top{position:absolute;top:7%;left:0;right:0;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;color:#e9e2a6}
-  .reel{width:100%;overflow:hidden}
-  .reel .track{display:flex;gap:6px;width:max-content;animation:reel 26s linear infinite}
-  .reel img{cursor:pointer;height:23vh;min-height:150px;max-height:215px;aspect-ratio:3/4;object-fit:cover;display:block}
-  @keyframes reel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion:reduce){.reel .track{animation:none}}
-  .poster .title{font-family:'Italiana',serif;font-size:46px;line-height:1;margin-top:20px;letter-spacing:-.01em;text-shadow:0 2px 16px rgba(0,0,0,.55)}
-  .poster .corner{position:absolute;bottom:22px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#e9e2a6;opacity:.9}
-  .poster .corner.l{left:18px} .poster .corner.r{right:18px}
-  .poster .scroll{position:absolute;left:0;right:0;bottom:46px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.6);animation:bob 1.8s ease-in-out infinite}
-  @keyframes bob{50%{transform:translateY(5px)}}
+  /* 표지: 흑백 사진 인트로 (어둡게 → 글씨 → 밝게) */
+  .intro{position:relative;height:100vh;min-height:620px;max-height:900px;overflow:hidden;background:#111;padding:0;cursor:pointer}
+  .intro .ph{position:absolute;inset:0;background-size:cover;background-position:50% 40%;filter:grayscale(1) contrast(1.05)}
+  .intro .dim{position:absolute;inset:0;background:#000;opacity:.72;animation:undim 1.8s ease 4.4s forwards}
+  @keyframes undim{to{opacity:0}}
+  .intro .script{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#f4f1ec;
+    font-family:'Pinyon Script',cursive;font-size:64px;line-height:1.05;animation:textout 1.2s ease 4.4s forwards}
+  .intro .script span{display:block;clip-path:inset(0 100% 0 0);animation:write 1.6s ease-in-out forwards}
+  .intro .script span:nth-child(1){animation-delay:.6s}
+  .intro .script span:nth-child(2){animation-delay:2.1s;padding-left:.6em}
+  @keyframes write{to{clip-path:inset(0 0 0 0)}}
+  @keyframes textout{to{opacity:0}}
+  .intro .side{position:absolute;top:50%;font-family:'Quicksand',sans-serif;font-size:13px;letter-spacing:.14em;color:#fff;writing-mode:vertical-rl;white-space:nowrap;opacity:0;animation:fadein 1.4s ease 5s forwards;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .intro .side.l{left:12px;transform:translateY(-50%) rotate(180deg)}
+  .intro .side.r{right:12px;transform:translateY(-50%)}
+  @keyframes fadein{to{opacity:1}}
+  .intro .petal{position:absolute;top:-20px;width:9px;height:12px;border-radius:60% 40% 60% 40%;background:rgba(255,255,255,.85);animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) translateX(40px) rotate(320deg)}}
+  .intro .scroll{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-family:'Quicksand',sans-serif;font-size:10px;letter-spacing:.3em;color:#fff;opacity:0;animation:fadein 1s ease 6s forwards}
+  .intro.skip .dim,.intro.skip .script{animation:none;opacity:0}
+  .intro.skip .side,.intro.skip .scroll{animation:none;opacity:1}
+  @media (prefers-reduced-motion:reduce){.intro .dim,.intro .script{animation:none;opacity:0}.intro .side,.intro .scroll{animation:none;opacity:1}.intro .petal{display:none}}
 
   /* 인사말 */
   .greet p+p{margin-top:18px}
@@ -115,17 +120,14 @@
 <body>
 <div class="wrap">
 
-  <!-- 표지: 무빙 포스터 -->
-  <section class="poster no-zoom">
-    <div class="bg" id="posterBg"></div>
-    <div class="inner">
-      <div class="top" id="posterTop"></div>
-      <div class="reel"><div class="track" id="reel"></div></div>
-      <div class="title" id="posterTitle"></div>
-    </div>
+  <!-- 표지: 흑백 사진 인트로 -->
+  <section class="intro no-zoom" id="intro">
+    <div class="ph" id="introPh"></div>
+    <div class="dim"></div>
+    <div class="script" id="introScript"></div>
+    <div class="side l" id="sideL"></div>
+    <div class="side r" id="sideR"></div>
     <div class="scroll">SCROLL</div>
-    <div class="corner l" id="cornerL"></div>
-    <div class="corner r" id="cornerR"></div>
   </section>
 
   <!-- 인사말 -->
@@ -226,10 +228,10 @@
    ✏️ 여기만 고치면 돼요! (아래 DATA 내용만 수정)
    ========================================================= */
 const DATA = {
-  // 표지 (무빙 포스터)
-  posterTop: 'Always, together.',
-  posterTitle: 'Our Wedding Day',
-  posterBg: 'images/06.jpg',   // 뒤에 흐리게 깔리는 사진
+  // 표지 (흑백 사진 → 어둡게 시작 → 필기체 글씨 → 밝아짐)
+  introPhoto: 'images/06.jpg',
+  introWords: ['Celebrate', 'with us'],
+  nameEn: '',   // 오른쪽 세로 글씨. 비우면 '영재 & 동빈'
 
   // TODO: 전화번호 넣기. '' 로 두면 그 줄은 안 보여요
   groom: { name:'이영재', first:'영재', father:'이강렬', mother:'김은홍', relation:'아들',
@@ -307,16 +309,19 @@ const pad = n => String(n).padStart(2,'0');
 function safeImg(img){ img.onerror = () => { img.style.visibility='hidden'; }; }
 function hourText(d){ const h=d.getHours(), m=d.getMinutes(); return `${h<12?'오전':'오후'} ${h%12||12}시${m?' '+m+'분':''}`; }
 
-/* 표지: 무빙 포스터 */
-$('posterTop').textContent = DATA.posterTop;
-$('posterTitle').textContent = DATA.posterTitle;
-$('posterBg').style.backgroundImage = `url(${DATA.posterBg})`;
-$('cornerL').textContent = `${DATA.groom.first} X ${DATA.bride.first}`;
-$('cornerR').textContent = `${wd.getFullYear()}. ${pad(wd.getMonth()+1)}. ${pad(wd.getDate())}.`;
+/* 표지: 흑백 사진 인트로 */
 (function(){
-  // 사진이 적어도 화면을 꽉 채우도록 반복한 뒤, 끊김 없이 돌도록 한 번 더 이어붙임
-  let set = [...DATA.photos]; while(set.length < 6) set = set.concat(DATA.photos);
-  $('reel').innerHTML = set.concat(set).map(src => `<img src="${src}" alt="사진 크게 보기" loading="eager" onclick="openLB(DATA.photos.indexOf('${src}'))">`).join('');
+  $('introPh').style.backgroundImage = `url(${DATA.introPhoto})`;
+  $('introScript').innerHTML = DATA.introWords.map(w=>`<span>${w}</span>`).join('');
+  const EN=['SUN','MON','TUE','WED','THU','FRI','SAT'], h=wd.getHours(), m=pad(wd.getMinutes());
+  $('sideL').textContent = `${EN[wd.getDay()]} · ${h%12||12}:${m} ${h<12?'AM':'PM'}`;
+  $('sideR').textContent = `${DATA.nameEn || (DATA.groom.first+' & '+DATA.bride.first)}`;
+  const intro = $('intro');
+  for(let k=0;k<14;k++){ const pt=document.createElement('i'); pt.className='petal';
+    pt.style.left=(Math.random()*100)+'%'; pt.style.animationDuration=(7+Math.random()*7)+'s'; pt.style.animationDelay=(Math.random()*8)+'s';
+    pt.style.transform=`scale(${.6+Math.random()*.7})`; intro.appendChild(pt); }
+  // 눌러서 바로 넘기기 → 한 번 더 누르면 사진 크게 보기
+  intro.addEventListener('click', () => { if(!intro.classList.contains('skip')) intro.classList.add('skip'); else openLB(0); });
 })();
 
 /* 인사말 */
