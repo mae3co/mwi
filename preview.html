@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Cormorant+Garamond:wght@300;400&family=Pinyon+Script&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:wght@300;400&family=Pinyon+Script&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{ --ink:#2b2b2b; --sub:#7a7a7a; --faint:#b3b3b3; --line:#e4e4e4; --soft:#f3f3f3; --gray:#6f6f6f; --sun:#c97b7b; }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -99,6 +99,8 @@
   .access{margin-top:36px;text-align:left}
   .access .r{display:grid;grid-template-columns:3.4em 12px 1fr;font-size:13px;line-height:1.8;padding:9px 0}
   .access .r span:nth-child(2){color:#bbb}
+  .access .r span:first-child{font-weight:700;color:#222}
+  .access b,.txt b{font-weight:700;color:#222}
   .access .r p{white-space:pre-line}
 
   /* 8. 계좌 */
@@ -286,7 +288,7 @@ const DATA = {
   // 화환 안내 문구 ('' 로 비우면 이 칸은 안 보여요)
   notice:
 `축하 화환은 정중히 사양합니다.
-예식장 사정으로 화환 반입이 어려운 점
+<b>예식장 사정으로 화환 반입이 어려운 점</b>
 너그러운 마음으로 양해 부탁드리며,
 보내주시려는 마음만 감사히 받겠습니다.`,
 
@@ -308,9 +310,9 @@ const DATA = {
   ],
 
   transport: [
-    { title:'지하철', desc:'선릉역 (2호선 · 수인분당선) 4번 출구\nIBK기업은행을 지나 50m 직진,\n맥도날드 옆 한신인터밸리24 빌딩 4층' },
-    { title:'버스', desc:'[한국자산신탁 · 르네상스호텔 · 서울상록회관 정류장]\n간선 N13, N61, 146, 341, 360, 740\n광역 1100, 1700, 2000, 2000-1, 7007, 8001, 9303\n→ 선릉역 방향으로 두꺼비빌딩 지나 30m 직진\n\n[선릉역 1번 · 10번 출구 정류장]\n간선 N13, N61, 146, 333, 341, 360, 740\n광역 1100, 1700, 2000, 7007, 8001, 9303, 9414\n공항버스 6000\n→ 역삼역 방향으로 이동, 선릉역 4번 출구에서 100m 직진 후 왼쪽' },
-    { title:'주차', desc:'하객 2시간 무료\n내비게이션에 \"한신인터밸리24 주차장\"\n검색 시 건물 뒤편 입구로 안내됩니다' }
+    { title:'지하철', desc:'<b>선릉역</b> (2호선 · 수인분당선) 4번 출구\nIBK기업은행을 지나 50m 직진,\n맥도날드 옆 한신인터밸리24 빌딩 4층' },
+    { title:'버스', desc:'[한국자산신탁 · 르네상스호텔 · 서울상록회관 정류장]\n간선 N13, N61, 146, 341, 360, 740\n광역 1100, 1700, 2000, 2000-1, 7007, 8001, 9303\n→ <b>선릉역</b> 방향으로 두꺼비빌딩 지나 30m 직진\n\n[<b>선릉역</b> 1번 · 10번 출구 정류장]\n간선 N13, N61, 146, 333, 341, 360, 740\n광역 1100, 1700, 2000, 7007, 8001, 9303, 9414\n공항버스 6000\n→ 역삼역 방향으로 이동, <b>선릉역</b> 4번 출구에서 100m 직진 후 왼쪽' },
+    { title:'주차', desc:'<b>하객 2시간 무료</b>\n내비게이션에 \"한신인터밸리24 주차장\"\n검색 시 건물 뒤편 입구로 안내됩니다' }
   ],
 
   // TODO: 실제 계좌로 바꾸기. 필요 없는 줄은 통째로 지우면 돼요
@@ -405,7 +407,7 @@ $('kakaoMap').href = `https://map.kakao.com/link/search/${encodeURIComponent(DAT
 $('transport').innerHTML = DATA.transport.map(t=>`<div class="r"><span>${t.title}</span><span>|</span><p>${t.desc}</p></div>`).join('');
 
 /* 화환 */
-if(DATA.notice) $('noticeText').textContent = DATA.notice; else $('noticeSection').style.display='none';
+if(DATA.notice) $('noticeText').innerHTML = DATA.notice; else $('noticeSection').style.display='none';
 
 /* 8. 계좌 */
 function accBlock(id, title, list){
