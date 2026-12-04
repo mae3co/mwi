@@ -41,7 +41,7 @@
   .poster .top{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;color:#e9e2a6;margin-bottom:22px}
   .reel{width:100%;overflow:hidden}
   .reel .track{display:flex;gap:6px;width:max-content;animation:reel 26s linear infinite}
-  .reel img{height:36vh;min-height:220px;max-height:330px;aspect-ratio:3/4;object-fit:cover;display:block}
+  .reel img{cursor:pointer;height:36vh;min-height:220px;max-height:330px;aspect-ratio:3/4;object-fit:cover;display:block}
   @keyframes reel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion:reduce){.reel .track{animation:none}}
   .poster .title{font-family:'Italiana',serif;font-size:50px;line-height:1;margin-top:26px;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.35)}
@@ -57,22 +57,7 @@
   .parents .pp{text-align:right} .parents .rel{text-align:left;color:var(--sub)} .parents b{text-align:left}
   .vow{margin-top:50px;font-size:15px}
 
-  /* 사진 (옆으로 밀기) */
-  .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 9%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .strip::-webkit-scrollbar{display:none}
-  .strip button{flex:0 0 82%;scroll-snap-align:center;border:0;padding:0;background:#f2f2f2;cursor:pointer;aspect-ratio:3/4.4;overflow:hidden}
-  .strip img{width:100%;height:100%;object-fit:cover;display:block}
-  .strip-wrap{position:relative}
-  .strip.drag{scroll-snap-type:none;cursor:grabbing}
-  .strip.drag img{pointer-events:none}
-  .nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);
-    color:var(--ink);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;z-index:2}
-  .nav.prev{left:10px} .nav.next{right:10px}
-  .nav:disabled{opacity:0;pointer-events:none}
-  .dots{display:flex;justify-content:center;gap:7px;margin-top:20px}
-  .dots i{cursor:pointer}
-  .dots i{width:5px;height:5px;border-radius:50%;background:#d9d9d9}
-  .dots i.on{background:var(--red)}
+  /* 사진 크게 보기 */
   .lightbox{position:fixed;inset:0;background:rgba(10,10,10,.95);display:none;align-items:center;justify-content:center;z-index:50;touch-action:pan-y}
   .lightbox.open{display:flex}
   .lightbox img{max-width:100%;max-height:82vh;object-fit:contain}
@@ -146,14 +131,6 @@
     <div class="txt fade" id="greetingText"></div>
     <div class="parents fade" id="parents"></div>
     <div class="vow fade" id="vow"></div>
-  </section>
-
-  <!-- 사진 -->
-  <section style="padding-left:0;padding-right:0">
-    <div class="pt head fade">PHOTO</div>
-    <div class="sub-hint fade">사진을 옆으로 밀어보세요.</div>
-    <div class="strip-wrap fade"><div class="strip no-zoom" id="strip"></div><button class="nav prev" id="prevBtn" aria-label="이전 사진" onclick="goSlide(-1)">‹</button><button class="nav next" id="nextBtn" aria-label="다음 사진" onclick="goSlide(1)">›</button></div>
-    <div class="dots" id="dots"></div>
   </section>
 
   <!-- 예식일 -->
@@ -334,7 +311,7 @@ $('cornerR').textContent = `${wd.getFullYear()}. ${pad(wd.getMonth()+1)}. ${pad(
 (function(){
   // 사진이 적어도 화면을 꽉 채우도록 반복한 뒤, 끊김 없이 돌도록 한 번 더 이어붙임
   let set = [...DATA.photos]; while(set.length < 6) set = set.concat(DATA.photos);
-  $('reel').innerHTML = set.concat(set).map(src => `<img src="${src}" alt="" loading="eager">`).join('');
+  $('reel').innerHTML = set.concat(set).map(src => `<img src="${src}" alt="사진 크게 보기" loading="eager" onclick="openLB(DATA.photos.indexOf('${src}'))">`).join('');
 })();
 
 /* 인사말 */
@@ -343,29 +320,6 @@ $('parents').innerHTML = [DATA.groom, DATA.bride].map(p =>
   `<div class="row"><span class="pp">${p.father} · ${p.mother}</span><span class="rel">의 ${p.relation}</span><b>${p.first}</b></div>`).join('');
 $('vow').textContent = DATA.vow;
 
-/* 사진 */
-$('strip').innerHTML = DATA.photos.map((src,i)=>`<button onclick="openLB(${i})" aria-label="사진 ${i+1}"><img loading="lazy" alt="" src="${src}"></button>`).join('');
-$('dots').innerHTML = DATA.photos.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
-const strip = $('strip');
-const slideW = () => strip.children[0].offsetWidth + 12;
-const curSlide = () => Math.round(strip.scrollLeft / slideW());
-function goTo(i){ i = Math.max(0, Math.min(DATA.photos.length-1, i)); strip.scrollTo({left: i * slideW(), behavior:'smooth'}); }
-function goSlide(d){ goTo(curSlide() + d); }
-function syncSlide(){
-  const idx = curSlide();
-  [...$('dots').children].forEach((d,i)=>d.classList.toggle('on', i===idx));
-  $('prevBtn').disabled = idx <= 0; $('nextBtn').disabled = idx >= DATA.photos.length-1;
-}
-strip.addEventListener('scroll', syncSlide, {passive:true}); syncSlide();
-[...$('dots').children].forEach((d,i)=>d.onclick = () => goTo(i));
-/* 컴퓨터: 마우스로 끌어서 넘기기 */
-(function(){
-  let down=false, x0=0, s0=0, moved=false;
-  strip.addEventListener('mousedown', e => { down=true; moved=false; x0=e.pageX; s0=strip.scrollLeft; });
-  window.addEventListener('mousemove', e => { if(!down) return; const dx=e.pageX-x0; if(Math.abs(dx)>5){ moved=true; strip.classList.add('drag'); } strip.scrollLeft = s0 - dx; });
-  window.addEventListener('mouseup', () => { if(!down) return; down=false; strip.classList.remove('drag'); if(moved) goTo(curSlide()); });
-  strip.addEventListener('click', e => { if(moved){ e.stopPropagation(); e.preventDefault(); moved=false; } }, true);
-})();
 /* 키보드 ← → */
 document.addEventListener('keydown', e => {
   if($('lightbox').classList.contains('open')){ if(e.key==='ArrowLeft') moveLB(-1); if(e.key==='ArrowRight') moveLB(1); if(e.key==='Escape') closeLB(); }
