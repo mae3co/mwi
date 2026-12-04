@@ -36,7 +36,9 @@
 
   /* 표지: 무빙 포스터 */
   .poster{position:relative;height:100vh;min-height:620px;max-height:900px;overflow:hidden;background:#2b2f2a;color:#fff;padding:0}
-  .poster .bg{position:absolute;inset:-8px;background-size:cover;background-position:50% 60%;filter:blur(2px) brightness(.45) grayscale(1)}
+  .poster .bg{position:absolute;inset:0;background-size:cover;background-position:57% 50%;filter:brightness(.78) saturate(.9)}
+  .poster::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.05) 30%,rgba(0,0,0,.05) 62%,rgba(0,0,0,.45))}
+  .poster .inner,.poster .corner,.poster .scroll{z-index:2}
   .poster .inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center}
   .poster .top{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;color:#e9e2a6;margin-bottom:22px}
   .reel{width:100%;overflow:hidden}
@@ -227,7 +229,7 @@ const DATA = {
   // 표지 (무빙 포스터)
   posterTop: 'Always, together.',
   posterTitle: 'Our Wedding Day',
-  posterBg: 'images/06.jpg',   // 뒤에 흐리게 깔리는 사진
+  posterBg: 'images/01.jpg',   // 뒤에 흐리게 깔리는 사진
 
   // TODO: 전화번호 넣기. '' 로 두면 그 줄은 안 보여요
   groom: { name:'이영재', first:'영재', father:'이강렬', mother:'김은홍', relation:'아들',
@@ -274,8 +276,7 @@ const DATA = {
     'images/06.jpg',
     'images/07.jpg',
     'images/08.jpg',
-    'images/03.jpg',
-    'images/01.jpg'
+    'images/03.jpg'
   ],
 
   transport: [
