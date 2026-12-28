@@ -348,9 +348,9 @@ const DATA = {
       { who:'어머니 김은홍', bank:'○○은행', num:'000-000-000000' }
     ],
     bride: [
-      { who:'신부 유동빈',   bank:'○○은행', num:'000-000-000000' },
-      { who:'아버지 유사희', bank:'○○은행', num:'000-000-000000' },
-      { who:'어머니 권오형', bank:'○○은행', num:'000-000-000000' }
+      { who:'신부 유동빈',   bank:'케이뱅크', num:'100121280277' },
+      { who:'아버지 유사희', bank:'○○은행', num:'000-000-000000', show:false },
+      { who:'어머니 권오형', bank:'○○은행', num:'000-000-000000', show:false }
     ]
   }
 };
@@ -442,9 +442,9 @@ if(DATA.notice) $('noticeText').innerHTML = DATA.notice; else $('noticeSection')
 /* 8. 계좌 */
 function accBlock(id, title, list){
   return `<button class="acc-toggle" onclick="this.classList.toggle('open');$('${id}').classList.toggle('hidden')">${title}</button>
-  <div class="hidden" id="${id}">${list.map(a=>`
-    <div class="acc-item"><div><div class="who">${a.who}</div><div class="num">${a.bank} ${a.num}</div></div>
-    <button class="copy" onclick="copyText('${a.bank} ${a.num}','계좌번호를 복사했어요')">복사</button></div>`).join('')}</div>`;
+  <div class="hidden" id="${id}">${list.filter(a=>a.show!==false).map(a=>`
+    <div class="acc-item"><div><div class="who">${a.who}</div><div class="num" style="user-select:text;-webkit-user-select:text;cursor:pointer" onclick="copyText('${a.num}','계좌번호를 복사했어요')"><span>${a.bank}</span> ${a.num}</div></div>
+    <button class="copy" onclick="copyText('${a.num}','계좌번호를 복사했어요')">복사</button></div>`).join('')}</div>`;
 }
 $('accounts').innerHTML = accBlock('accG','신랑측 계좌번호', DATA.accounts.groom) + accBlock('accB','신부측 계좌번호', DATA.accounts.bride);
 
